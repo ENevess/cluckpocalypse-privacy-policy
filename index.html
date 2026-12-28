@@ -109,11 +109,19 @@
       para impedir créditos duplicados e permitir restauração de compras.
     </p>
 
-    <h2>4. Telemetria Efêmera e Analytics</h2>
+    <h2>4. Telemetria e Analytics (Firebase Analytics — Opt-in)</h2>
     <p>
-      Eventos de partida usados para equilibrar o jogo utilizam apenas um identificador temporário (<code>runId</code>) gerado
-      por batalha e descartado ao final, sem identificadores persistentes de jogador. O envio externo de métricas de Analytics
-      permanece desativado enquanto não houver consentimento explícito e separado do consentimento de anúncios.
+      Por padrão, a coleta do <strong>Firebase Analytics</strong> permanece desativada
+      (<code>firebase_analytics_collection_enabled = false</code> e
+      <code>google_analytics_default_allow_ad_personalization_signals = false</code>).
+      Somente se o jogador ativar explicitamente a opção <strong>Analytics (Firebase)</strong> em <strong>Configurações</strong>,
+      eventos de partida e funil (<code>run_start</code>, <code>wave_clear</code>, <code>draft_pick</code>,
+      <code>boss_spawn</code>, <code>run_defeat_offer</code>, <code>run_revive_choice</code>, <code>run_end</code>,
+      <code>upgrade_bought</code>, <code>ad_rewarded</code>, <code>ad_interstitial</code>, <code>vip_reward_claim</code>,
+      <code>iap_purchase</code>, <code>chest_opened</code>, <code>showcase_daily_claimed</code>,
+      <code>showcase_purchased</code>, <code>coupon_redeemed</code> e o evento direto <code>stage_reached</code>)
+      e a propriedade de usuário <code>highest_stage</code> são enviados ao Firebase
+      associados a um identificador de instância do app, sem sinais de personalização de anúncios.
     </p>
 
     <h2>5. Público-Alvo e Exclusão de Dados</h2>
@@ -163,10 +171,19 @@
       ENevess Games never accesses or stores payment card details; only transaction tokens are verified for idempotency and restore.
     </p>
 
-    <h2>4. Ephemeral Telemetry &amp; Analytics</h2>
+    <h2>4. Telemetry &amp; Analytics (Firebase Analytics — Opt-in)</h2>
     <p>
-      Gameplay balance events carry only a temporary per-match <code>runId</code> and strip persistent player identifiers.
-      External analytics transmission is gated separately from ad consent and stays disabled unless explicitly granted.
+      <strong>Firebase Analytics</strong> collection is disabled by default
+      (<code>firebase_analytics_collection_enabled = false</code> and
+      <code>google_analytics_default_allow_ad_personalization_signals = false</code>).
+      Only if the player explicitly enables <strong>Analytics (Firebase)</strong> in <strong>Settings</strong> are
+      gameplay and funnel events (<code>run_start</code>, <code>wave_clear</code>, <code>draft_pick</code>,
+      <code>boss_spawn</code>, <code>run_defeat_offer</code>, <code>run_revive_choice</code>, <code>run_end</code>,
+      <code>upgrade_bought</code>, <code>ad_rewarded</code>, <code>ad_interstitial</code>, <code>vip_reward_claim</code>,
+      <code>iap_purchase</code>, <code>chest_opened</code>, <code>showcase_daily_claimed</code>,
+      <code>showcase_purchased</code>, <code>coupon_redeemed</code>, and the direct <code>stage_reached</code> event)
+      plus the <code>highest_stage</code> user property sent to Firebase
+      using an app-instance identifier, with ad personalization signals disabled.
     </p>
 
     <h2>5. Audience &amp; Data Deletion</h2>
@@ -183,4 +200,3 @@
   </section>
 </body>
 </html>
-
